@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    background: radial-gradient(circle at center, #000a16, #000);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1500px;
+}
+
+/* --- THE POP ANIMATION --- */
+@keyframes smoothPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.message {
+    font-family: 'Great Vibes', cursive;
+    color: #fff;
+    font-size: 4.5rem;
+    text-shadow: 0 0 15px #fff, 0 0 30px #ffd700;
+    white-space: nowrap;
+    margin-bottom: 40px;
+    opacity: 0;
+    /* Stay visible after animation ends */
+    animation: smoothPop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.canvas {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    transform-style: preserve-3d;
+    opacity: 0;
+    /* Stay visible after animation ends */
+    animation: smoothPop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards;
+}
+
+.tree-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    animation: rotateTree 25s linear infinite;
+    will-change: transform;
+}
+
+.tree-dot, .band-dot {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.tree-dot { width: 2.5px; height: 2.5px; }
+
+/* RANDOMIZED BANDS */
+.band-dot { width: 4px; height: 4px; filter: blur(1.5px); }
+
+.star {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    /* Pinned to the tip of the tree */
+    transform: translate3d(-50%, -220px, 0px);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    box-shadow: 0 0 20px #fff, 0 0 40px #ffd700;
+}
+
+.rainbow-halo {
+    position: absolute;
+    top: 200px;
+    left: -125px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 5px solid transparent;
+    background: conic-gradient(red, orange, yellow, green, blue, indigo, violet, red) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    transform: rotateX(90deg);
+    animation: haloRotate 6s linear infinite;
+}
+
+@keyframes rotateTree {
+    from { transform: rotateX(-15deg) rotateY(0deg); }
+    to { transform: rotateX(-15deg) rotateY(360deg); }
+}
+
+@keyframes haloRotate {
+    0% { transform: rotateX(90deg) rotateZ(0deg); filter: hue-rotate(0deg); }
+    100% { transform: rotateX(90deg) rotateZ(360deg); filter: hue-rotate(360deg); }
+}
+
+/* Environment */
+.bg-star { position: absolute; background: #fff587; border-radius: 50%; animation: twinkle 3s infinite alternate; }
+.snowflake { position: absolute; background: white; border-radius: 50%; animation: fall linear infinite; }
+@keyframes fall { from { transform: translateY(-10vh); } to { transform: translateY(110vh); } }
+@keyframes twinkle { from { opacity: 0.3; } to { opacity: 1; } }
